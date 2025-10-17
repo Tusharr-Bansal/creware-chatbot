@@ -37,45 +37,116 @@
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
     }
 
-    iframe {
-      margin-top: 25px;
+    .main-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      margin-top: 30px;
       width: 100%;
-      max-width: 380px;
+      max-width: 1000px;
+    }
+
+    iframe {
+      width: 380px;
       height: 490px;
       border: none;
       border-radius: 12px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      background: #fff;
+    }
+
+    .description {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px 25px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      flex: 1;
+      min-width: 300px;
+      max-width: 800px;
+    }
+
+    .description h2 {
+      color: #2c3e50;
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      border-bottom: 2px solid #3498db;
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    .description ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .description li {
+      margin-bottom: 10px;
+      padding-left: 25px;
+      position: relative;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .description li::before {
+      content: "🧠";
+      position: absolute;
+      left: 0;
+      top: 0;
     }
 
     footer {
       margin-top: auto;
-      padding-top: 20px;
+      padding-top: 40px;
       font-size: 0.9rem;
       color: #777;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .main-section {
+        flex-direction: column;
+        align-items: center;
+      }
     }
   </style>
 </head>
 <body>
   <h1>Creware Coworks Chatbot</h1>
   <p class="note">
-    ⚠️ This bot is deployed and working, if you book any services, your actions will be reflected in the Creware Coworks database.
+    ⚠️ This bot is deployed and working — any bookings you make will be reflected in the Creware Coworks database.
   </p>
 
-  <iframe id="chatbot-frame" src="https://chatbot.creware.tech/" title="Creware Coworks Chatbot"></iframe>
+  <div class="main-section">
+    <iframe id="chatbot-frame" src="https://chatbot.creware.tech/" title="Creware Coworks Chatbot"></iframe>
 
-  <footer>© 2025 Creware Coworks | Powered by Rasa | Made by Tushar Bansal | SDE Intern 2025</footer>
+    <div class="description">
+      <h2>How This Chatbot Works</h2>
+      <ul>
+        <li>Built with <strong>Rasa</strong>, leveraging an advanced <strong>NLU pipeline</strong> for context-aware understanding of user queries.</li>
+        <li>Uses the <strong>DIET (Dual Intent and Entity Transformer) Classifier</strong>, integrating attention mechanisms to jointly learn intents and entities efficiently.</li>
+        <li>Implements <strong>attention layers</strong> that dynamically focus on relevant parts of user messages, improving entity extraction accuracy.</li>
+        <li>Employs <strong>custom response selection policies</strong> for context-sensitive replies and better conversational flow.</li>
+        <li>Has a <strong>dynamic correction flow</strong>, users can revise name, phone, or address in a single flexible interaction.</li>
+        <li>Integrates with <strong>Creware Coworks APIs</strong> to fetch real workspace availability, pricing, and booking confirmations.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Creware Coworks | Powered by Rasa | Made by Tushar Bansal | SDE Intern 2025
+  </footer>
 
   <script>
     const iframe = document.getElementById("chatbot-frame");
     let sessionStarted = false;
 
-    // When the iframe loads, tell the chatbot to start a new session
     iframe.addEventListener("load", () => {
       iframe.contentWindow.postMessage({ type: "startSession" }, "*");
       sessionStarted = true;
     });
 
-    // Also handle visibility change (e.g., when page is reloaded or reopened)
     document.addEventListener("visibilitychange", () => {
       const isHidden = document.hidden;
       if (isHidden && !sessionStarted) {
